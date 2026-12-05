@@ -3,10 +3,10 @@ import Media
 
 public class GuiApp: System<Window> {
     public func run() {
-        let subObject = makeSubObject()
-
         while hasSubObjects() {
-            subObject.update()
+            for suibObject in getSubObjects().values {
+                suibObject.update()
+            }
         }
     }
 

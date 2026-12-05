@@ -1,39 +1,39 @@
 open class System<T: Managed>: Upstream {
     public init() {
-        children = [:]
+        subObjects = [:]
     }
 
     public func nextGuid() -> Guid {
-        return Guid(keys: children)
+        return Guid(keys: subObjects)
     }
 
-    public func makeSubObject() -> T {
+    public func addSubObject() -> T {
         let guid = nextGuid()
         let child = T(upstream: self, guid: guid)
 
-        children[guid] = child
+        subObjects[guid] = child
         return child
     }
 
     public func quit() {
-        children.removeAll()
+        subObjects.removeAll()
     }
 
     public func destroy(target: Guid) {
-        children.removeValue(forKey: target)
+        subObjects.removeValue(forKey: target)
     }
 
-    public func subObjects() -> [Guid: T] {
-        return children
+    public func getSubObjects() -> [Guid: T] {
+        return subObjects
     }
 
     public func hasSubObjects() -> Bool {
-        return children.count > 0
+        return subObjects.count > 0
     }
 
     public func subObjectCount() -> Int {
-        return children.count
+        return subObjects.count
     }
 
-    private var children: [Guid: T]
+    private var subObjects: [Guid: T]
 }

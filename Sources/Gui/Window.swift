@@ -1,7 +1,7 @@
 import Hierarchy
 import Media
 
-public class Window: SubObject {
+public class Window: SubObject, Updateable {
     public required init(upstream: Upstream, guid: Guid) {
         frame = Frame("Window")
         renderer = Renderer(&frame)
