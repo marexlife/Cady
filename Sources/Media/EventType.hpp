@@ -2,6 +2,7 @@
 
 #include <cstdint>
 
-enum struct EventType : std::uint8_t {
+enum struct EventKind : std::uint8_t {
   Quit,
+  None,
 };

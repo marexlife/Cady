@@ -19,7 +19,7 @@ open class System<T: Managed>: Upstream {
         children.removeAll()
     }
 
-    public func remove(target: Guid) {
+    public func destroy(target: Guid) {
         children.removeValue(forKey: target)
     }
 

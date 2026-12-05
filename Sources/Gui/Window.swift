@@ -1,14 +1,18 @@
 import Hierarchy
 import Media
 
-public class Window: Realtime {
+public class Window: SubObject {
     public required init(upstream: Upstream, guid: Guid) {
         frame = Frame("Window")
         renderer = Renderer(&frame)
+
+        super.init(upstream: upstream, guid: guid)
     }
 
     public func update() {
-
+        if currentMessage() == EventKind.Quit {
+            quit()
+        }
     }
 
     private var frame: Frame

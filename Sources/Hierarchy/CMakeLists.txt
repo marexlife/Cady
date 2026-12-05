@@ -3,8 +3,9 @@ project(Hierarchy)
 
 add_library(${PROJECT_NAME}
     Guid.swift
+    Managed.swift
     Realtime.swift
     Upstream.swift
     System.swift
-    Managed.swift
+    SubObject.swift
 )

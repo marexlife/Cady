@@ -1,29 +1,27 @@
 #include "Event.hpp"
+#include "EventType.hpp"
 #include "SDL_events.h"
 #include "SDL_video.h"
-#include <optional>
 
-static std::optional<EventType> toEventType(SDL_Event &event);
+static EventKind toEventType(SDL_Event &event);
 
-std::optional<EventType> pollEvent() {
+EventKind currentMessage() {
   SDL_Event sdlEvent;
 
   int isEventExistent = SDL_PollEvent(&sdlEvent);
 
   if (!isEventExistent) {
-    return std::nullopt;
+    return EventKind::None;
   }
 
-  std::optional<EventType> eventType = toEventType(sdlEvent);
-
-  return eventType;
+  return toEventType(sdlEvent);
 }
 
-static std::optional<EventType> toEventType(SDL_Event &event) {
+static EventKind toEventType(SDL_Event &event) {
   switch (event.type) {
   case SDL_WINDOWEVENT_CLOSE:
-    return std::optional<EventType>(EventType::Quit);
+    return EventKind::Quit;
   default:
-    return std::nullopt;
+    return EventKind::None;
   }
 }

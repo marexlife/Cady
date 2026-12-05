@@ -1,4 +1,4 @@
 public protocol Upstream {
     func quit()
-    func remove(target: Guid)
+    func destroy(target: Guid)
 }
