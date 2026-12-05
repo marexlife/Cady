@@ -1,15 +1,13 @@
 import Hierarchy
 import Media
 
-public class Window: Object {
-    public required init(host: Host, guid: Guid) {
+public class Window: Realtime {
+    public required init(upstream: Upstream, guid: Guid) {
         frame = Frame("Window")
         renderer = Renderer(&frame)
-
-        super.init(host: host, guid: guid)
     }
 
-    public override func update() {
+    public func update() {
 
     }
 

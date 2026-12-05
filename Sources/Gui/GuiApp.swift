@@ -1,20 +1,15 @@
 import Hierarchy
 import Media
 
-public class GuiApp: Host {
+public class GuiApp: System<Window> {
     public func run() {
+        let window = super.addChild()
+
         while shouldRun {
-            update()
+            window.update()
         }
     }
 
-    public override func update() {
-    }
-
-    public override func quit() {
-        shouldRun = false
-    }
-
+    private var shouldRun: Bool { return childrenCount() > 0 }
     private var session: Session = Session()
-    private var shouldRun: Bool = true
 }
