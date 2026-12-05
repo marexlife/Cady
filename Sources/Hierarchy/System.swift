@@ -7,7 +7,7 @@ open class System<T: Managed>: Upstream {
         return Guid(keys: children)
     }
 
-    public func addChild() -> T {
+    public func makeSubObject() -> T {
         let guid = nextGuid()
         let child = T(upstream: self, guid: guid)
 
@@ -23,11 +23,15 @@ open class System<T: Managed>: Upstream {
         children.removeValue(forKey: target)
     }
 
-    public func getChildren() -> [Guid: T] {
+    public func subObjects() -> [Guid: T] {
         return children
     }
 
-    public func childrenCount() -> Int {
+    public func hasSubObjects() -> Bool {
+        return children.count > 0
+    }
+
+    public func subObjectCount() -> Int {
         return children.count
     }
 
