@@ -2,6 +2,6 @@
 
 class Session {
 public:
-  Session();
-  ~Session();
+  static void startup();
+  static void quit();
 };

@@ -1,20 +1,19 @@
 import Hierarchy
 import Media
 
-public class Window: SubObject, Updateable {
-    public required init(upstream: Upstream, guid: Guid) {
-        frame = Frame("Window")
-        renderer = Renderer(&frame)
+public class Window: SubObject {
+    private var system = System<Window>()
+    private var frame = Frame()
 
-        super.init(upstream: upstream, guid: guid)
+    public func addSubWindow() -> Window {
+        return system.addSubObject()
     }
 
-    public func update() {
-        if currentMessage() == EventKind.Quit {
+    public override func update() {
+        system.update()
+
+        if isExitRequested() {
             quit()
         }
     }
-
-    private var frame: Frame
-    private var renderer: Renderer
 }

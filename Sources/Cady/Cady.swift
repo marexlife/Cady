@@ -2,6 +2,6 @@ import Gui
 
 let guiApp = GuiApp()
 
-let window = guiApp.addSubObject()
+let _ = guiApp.addWindow()
 
 guiApp.run()

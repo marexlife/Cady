@@ -3,11 +3,11 @@
 #include <format>
 #include <stdexcept>
 
-Session::Session() {
+void Session::startup() {
   if (const int err = SDL_Init(SDL_INIT_EVERYTHING); err != 0) [[unlikely]] {
     throw std::runtime_error(
         std::format("SDL failed to init with error code: {}", err));
   }
 }
 
-Session::~Session() { SDL_Quit(); }
+void Session::quit() { SDL_Quit(); }

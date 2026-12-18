@@ -1,3 +1,3 @@
-public protocol Updateable {
+public protocol Updateable: Managed {
     func update()
 }

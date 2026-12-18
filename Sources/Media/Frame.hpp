@@ -8,7 +8,7 @@ class Frame {
   friend Renderer;
 
 public:
-  explicit Frame(const char *title);
+  explicit Frame(const char *title = "App");
 
   ~Frame();
 

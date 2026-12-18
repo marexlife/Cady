@@ -1,3 +1,4 @@
 cmake . -B build
 cmake --build build
-./build/Sources/Main/Main
+chmod +x ./build/Sources/Cady/Cady
+./build/Sources/Cady/Cady

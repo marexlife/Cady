@@ -1,14 +1,24 @@
 import Hierarchy
 import Media
 
-public class GuiApp: System<Window> {
+public class GuiApp {
+    private var system = System<Window>()
+
+    public init() {
+        Session.startup()
+    }
+
+    public func addWindow() -> Window {
+        return system.addSubObject()
+    }
+
     public func run() {
-        while hasSubObjects() {
-            for suibObject in getSubObjects().values {
-                suibObject.update()
-            }
+        while system.hasSubObjects() {
+            system.update()
         }
     }
 
-    private var session: Session = Session()
+    deinit {
+        Session.quit()
+    }
 }
