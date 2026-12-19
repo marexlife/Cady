@@ -1,0 +1,4 @@
+{
+  "name": "cady",
+  "dependencies": ["gtkmm"]
+}

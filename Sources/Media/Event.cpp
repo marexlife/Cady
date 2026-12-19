@@ -18,6 +18,8 @@ EventKind currentMessage() {
 
 bool isExitRequested() { return currentMessage() == EventKind::Quit; }
 
+bool shouldRun() { return !isExitRequested(); }
+
 static EventKind toEventType(SDL_Event &event) {
   switch (event.type) {
   case SDL_QUIT:

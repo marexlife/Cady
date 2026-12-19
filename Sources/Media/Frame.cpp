@@ -4,8 +4,8 @@
 
 Frame::Frame(const char *title)
     : window(SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED,
-                              SDL_WINDOWPOS_CENTERED, SDL_WINDOW_MAXIMIZED,
-                              SDL_WINDOW_MAXIMIZED, 0)) {
+                              SDL_WINDOWPOS_CENTERED, 1500, 900,
+                              SDL_WINDOW_RESIZABLE | SDL_WINDOW_MAXIMIZED)) {
   if (!window) [[unlikely]] {
     throw std::runtime_error("window could not be created");
   }

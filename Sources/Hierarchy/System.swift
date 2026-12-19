@@ -1,4 +1,4 @@
-open class System<T: Updateable>: Upstream {
+open class System<T: Managed>: Upstream {
     public init() {
         subObjects = [:]
     }
@@ -13,12 +13,6 @@ open class System<T: Updateable>: Upstream {
 
         subObjects[guid] = child
         return child
-    }
-
-    public func update() {
-        for subObject in getSubObjects().values {
-            subObject.update()
-        }
     }
 
     public func quit() {
